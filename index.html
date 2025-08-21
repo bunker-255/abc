@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fashion Store - Магазин одежды</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-green: #25D366;
+            --dark-green: #128C7E;
+            --light-green: #DCF8C6;
+            --text-dark: #2c3e50;
+            --text-light: #7f8c8d;
+            --bg-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Language Switcher */
+        .lang-switcher {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            border-radius: 25px;
+            padding: 5px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .lang-btn {
+            border: none;
+            background: transparent;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-green);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.3);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .whatsapp-btn {
+            background: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.3);
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .whatsapp-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(37, 211, 102, 0.4);
+            color: white;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--text-dark) !important;
+        }
+
+        .nav-link {
+            color: var(--text-dark) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-green) !important;
+        }
+
+        /* Sections */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            color: var(--text-dark);
+        }
+
+        /* Product Cards */
+        .product-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .product-img {
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .product-body {
+            padding: 1.5rem;
+        }
+
+        .product-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        /* Features */
+        .feature-box {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: var(--primary-green);
+            margin-bottom: 1rem;
+        }
+
+        /* Contact Section */
+        .contact-section {
+            background: var(--bg-light);
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--text-dark);
+            color: white;
+            padding: 40px 0 20px;
+            text-align: center;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section {
+                padding: 60px 0;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* RTL Support for Hebrew */
+        [dir="rtl"] .hero-content {
+            direction: rtl;
+        }
+        
+        [dir="rtl"] .feature-box {
+            direction: rtl;
+        }
+        
+        [dir="rtl"] .contact-info {
+            direction: rtl;
+        }
+    </style>
+</head>
+<body>
+    <!-- Language Switcher -->
+    <div class="lang-switcher">
+        <button class="lang-btn active" onclick="changeLanguage('ru')">RU</button>
+        <button class="lang-btn" onclick="changeLanguage('he')">HE</button>
+        <button class="lang-btn" onclick="changeLanguage('en')">EN</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#" data-lang="brand">Fashion Store</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home" data-lang="nav_home">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#products" data-lang="nav_products">Каталог</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features" data-lang="nav_features">Преимущества</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact" data-lang="nav_contact">Контакты</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 data-lang="hero_title">Добро пожаловать в мир моды</h1>
+                <p data-lang="hero_subtitle">Откройте для себя последние тренды и эксклюзивные коллекции одежды</p>
+                <a href="https://wa.me/1234567890" class="whatsapp-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    <span data-lang="whatsapp_btn">Написать в WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="section">
+        <div class="container">
+            <h2 class="section-title" data-lang="products_title">Наши товары</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card">
+                        <img src="https://picsum.photos/seed/fashion1/400/300.jpg" class="card-img-top product-img" alt="Product 1">
+                        <div class="card-body product-body">
+                            <h5 class="product-title" data-lang="product1_title">Элегантное платье</h5>
+                            <p class="card-text" data-lang="product1_desc">Идеальное платье для особых случаев</p>
+                            <p class="product-price">$89.99</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card">
+                        <img src="https://picsum.photos/seed/fashion2/400/300.jpg" class="card-img-top product-img" alt="Product 2">
+                        <div class="card-body product-body">
+                            <h5 class="product-title" data-lang="product2_title">Классический костюм</h5>
+                            <p class="card-text" data-lang="product2_desc">Стильный костюм для деловых встреч</p>
+                            <p class="product-price">$199.99</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="card product-card">
+                        <img src="https://picsum.photos/seed/fashion3/400/300.jpg" class="card-img-top product-img" alt="Product 3">
+                        <div class="card-body product-body">
+                            <h5 class="product-title" data-lang="product3_title">Спортивный комплект</h5>
+                            <p class="card-text" data-lang="product3_desc">Комфортная одежда для спорта</p>
+                            <p class="product-price">$59.99</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section bg-light">
+        <div class="container">
+            <h2 class="section-title" data-lang="features_title">Почему выбирают нас</h2>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-shipping-fast"></i>
+                        </div>
+                        <h4 data-lang="feature1_title">Быстрая доставка</h4>
+                        <p data-lang="feature1_desc">Доставка по всему миру за 3-5 дней</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <h4 data-lang="feature2_title">Качество гарантировано</h4>
+                        <p data-lang="feature2_desc">Только премиальные материалы и ткани</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="feature-box">
+                        <div class="feature-icon">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <h4 data-lang="feature3_title">Поддержка 24/7</h4>
+                        <p data-lang="feature3_desc">Всегда готовы помочь с выбором</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section contact-section">
+        <div class="container">
+            <h2 class="section-title" data-lang="contact_title">Свяжитесь с нами</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <h4 data-lang="contact_info">Контактная информация</h4>
+                        <p><i class="fas fa-phone"></i> <span data-lang="phone">Телефон:</span> +1 234 567 890</p>
+                        <p><i class="fas fa-envelope"></i> <span data-lang="email">Email:</span> info@fashionstore.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> <span data-lang="address">Адрес:</span> ул. Модная, 123</p>
+                        <div class="mt-3">
+                            <a href="https://wa.me/1234567890" class="whatsapp-btn" target="_blank">
+                                <i class="fab fa-whatsapp"></i>
+                                <span data-lang="whatsapp_contact">Написать в WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="contact-info">
+                        <h4 data-lang="contact_form">Оставьте сообщение</h4>
+                        <form>
+                            <div class="mb-3">
+                                <input type="text" class="form-control" data-lang-placeholder="name" placeholder="Ваше имя">
+                            </div>
+                            <div class="mb-3">
+                                <input type="email" class="form-control" data-lang-placeholder="email_input" placeholder="Ваш email">
+                            </div>
+                            <div class="mb-3">
+                                <textarea class="form-control" rows="4" data-lang-placeholder="message" placeholder="Ваше сообщение"></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-success w-100" data-lang="send_btn">Отправить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 Fashion Store. <span data-lang="footer_rights">Все права защищены.</span></p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Language translations
+        const translations = {
+            ru: {
+                brand: "Fashion Store",
+                nav_home: "Главная",
+                nav_products: "Каталог",
+                nav_features: "Преимущества",
+                nav_contact: "Контакты",
+                hero_title: "Добро пожаловать в мир моды",
+                hero_subtitle: "Откройте для себя последние тренды и эксклюзивные коллекции одежды",
+                whatsapp_btn: "Написать в WhatsApp",
+                products_title: "Наши товары",
+                product1_title: "Элегантное платье",
+                product1_desc: "Идеальное платье для особых случаев",
+                product2_title: "Классический костюм",
+                product2_desc: "Стильный костюм для деловых встреч",
+                product3_title: "Спортивный комплект",
+                product3_desc: "Комфортная одежда для спорта",
+                features_title: "Почему выбирают нас",
+                feature1_title: "Быстрая доставка",
+                feature1_desc: "Доставка по всему миру за 3-5 дней",
+                feature2_title: "Качество гарантировано",
+                feature2_desc: "Только премиальные материалы и ткани",
+                feature3_title: "Поддержка 24/7",
+                feature3_desc: "Всегда готовы помочь с выбором",
+                contact_title: "Свяжитесь с нами",
+                contact_info: "Контактная информация",
+                phone: "Телефон:",
+                email: "Email:",
+                address: "Адрес:",
+                whatsapp_contact: "Написать в WhatsApp",
+                contact_form: "Оставьте сообщение",
+                name: "Ваше имя",
+                email_input: "Ваш email",
+                message: "Ваше сообщение",
+                send_btn: "Отправить",
+                footer_rights: "Все права защищены."
+            },
+            he: {
+                brand: "Fashion Store",
+                nav_home: "בית",
+                nav_products: "קטלוג",
+                nav_features: "יתרונות",
+                nav_contact: "צור קשר",
+                hero_title: "ברוכים הבאים לעולם האופנה",
+                hero_subtitle: "גלו את הטרנדים האחרונים ואוספי הבגדים הבלעדיים",
+                whatsapp_btn: "שלח WhatsApp",
+                products_title: "המוצרים שלנו",
+                product1_title: "שמלה אלגנטית",
+                product1_desc: "שמלה מושלמת לאירועים מיוחדים",
+                product2_title: "חליפה קלאסית",
+                product2_desc: "חליפה סטייליסטית לפגישות עסקיות",
+                product3_title: "סט ספורט",
+                product3_desc: "בגדים נוחים לספורט",
+                features_title: "למה בוחרים בנו",
+                feature1_title: "משלוח מהיר",
+                feature1_desc: "משלוחים לכל העולם תוך 3-5 ימים",
+                feature2_title: "איכות מובטחת",
+                feature2_desc: "רק חומרים ובדים פרימיום",
+                feature3_title: "תמיכה 24/7",
+                feature3_desc: "תמיד מוכנים לעזור בבחירה",
+                contact_title: "צור קשר",
+                contact_info: "פרטי התקשרות",
+                phone: "טלפון:",
+                email: "אימייל:",
+                address: "כתובת:",
+                whatsapp_contact: "שלח WhatsApp",
+                contact_form: "השאירו הודעה",
+                name: "השם שלך",
+                email_input: "האימייל שלך",
+                message: "ההודעה שלך",
+                send_btn: "שלח",
+                footer_rights: "כל הזכויות שמורות."
+            },
+            en: {
+                brand: "Fashion Store",
+                nav_home: "Home",
+                nav_products: "Catalog",
+                nav_features: "Features",
+                nav_contact: "Contact",
+                hero_title: "Welcome to the World of Fashion",
+                hero_subtitle: "Discover the latest trends and exclusive clothing collections",
+                whatsapp_btn: "Send WhatsApp",
+                products_title: "Our Products",
+                product1_title: "Elegant Dress",
+                product1_desc: "Perfect dress for special occasions",
+                product2_title: "Classic Suit",
+                product2_desc: "Stylish suit for business meetings",
+                product3_title: "Sport Set",
+                product3_desc: "Comfortable sportswear",
+                features_title: "Why Choose Us",
+                feature1_title: "Fast Delivery",
+                feature1_desc: "Worldwide delivery in 3-5 days",
+                feature2_title: "Quality Guaranteed",
+                feature2_desc: "Only premium materials and fabrics",
+                feature3_title: "24/7 Support",
+                feature3_desc: "Always ready to help with selection",
+                contact_title: "Contact Us",
+                contact_info: "Contact Information",
+                phone: "Phone:",
+                email: "Email:",
+                address: "Address:",
+                whatsapp_contact: "Send WhatsApp",
+                contact_form: "Leave a Message",
+                name: "Your Name",
+                email_input: "Your Email",
+                message: "Your Message",
+                send_btn: "Send",
+                footer_rights: "All rights reserved."
+            }
+        };
+
+        let currentLang = 'ru';
+
+        function changeLanguage(lang) {
+            currentLang = lang;
+            
+            // Update active button
+            document.querySelectorAll('.lang-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            
+            // Update HTML lang attribute
+            document.documentElement.lang = lang;
+            
+            // Set direction for Hebrew
+            if (lang === 'he') {
+                document.documentElement.setAttribute('dir', 'rtl');
+            } else {
+                document.documentElement.removeAttribute('dir');
+            }
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-lang]').forEach(element => {
+                const key = element.getAttribute('data-lang');
+                if (translations[lang][key]) {
+                    element.textContent = translations[lang][key];
+                }
+            });
+            
+            // Update placeholders
+            document.querySelectorAll('[data-lang-placeholder]').forEach(element => {
+                const key = element.getAttribute('data-lang-placeholder');
+                if (translations[lang][key]) {
+                    element.placeholder = translations[lang][key];
+                }
+            });
+            
+            // Update page title
+            const titles = {
+                ru: "Fashion Store - Магазин одежды",
+                he: "Fashion Store - חנות בגדים",
+                en: "Fashion Store - Clothing Store"
+            };
+            document.title = titles[lang];
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255,255,255,0.98)';
+            } else {
+                navbar.style.background = 'rgba(255,255,255,0.95)';
+            }
+        });
+    </script>
+</body>
+</html>
